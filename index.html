@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ邮箱，常联系！</title>
+  <meta name="description" content="高级网页设计I 三级项目 - QQ邮箱仿站登录页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script>
+    // 已登录则直接进入邮箱（登录态保持）
+    (function () {
+      var token = localStorage.getItem('zhang_token') || sessionStorage.getItem('zhang_token');
+      if (token) {
+        var params = new URLSearchParams(location.search);
+        location.replace(params.get('redirect') || 'mail.html');
+      }
+    })();
+  </script>
+</head>
+<body class="zhang-login-page">
+  <!-- 背景粒子动画（Canvas） -->
+  <canvas id="zhangLoginCanvas"></canvas>
+
+  <!-- 页头 -->
+  <header class="zhang-site-header">
+    <a class="zhang-logo" href="index.html" aria-label="QQ邮箱首页">
+      <span class="zhang-logo__mark">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <defs>
+            <linearGradient id="zhangLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#59a4ff"></stop>
+              <stop offset="1" stop-color="#1c62e8"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#zhangLogoGrad)"></rect>
+          <path d="M10 27V15.5l10 7.6 10-7.6V27" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="30.5" cy="11" r="3.4" fill="#ffb02e"></circle>
+        </svg>
+      </span>
+      <span class="zhang-logo__text">QQ邮箱<em>mail.qq.com</em></span>
+    </a>
+    <nav class="zhang-site-nav" aria-label="站点导航">
+      <a href="#" data-demo-link="基本版">基本版</a>
+      <a href="#" data-demo-link="English">English</a>
+      <a href="#" data-demo-link="手机版">手机版</a>
+      <a href="#" data-demo-link="企业邮箱">企业邮箱</a>
+    </nav>
+  </header>
+
+  <!-- 主体 -->
+  <main class="zhang-login__body">
+    <section class="zhang-login__intro" aria-label="品牌介绍">
+      <h1><span class="zhang-accent">QQ邮箱</span>，常联系！</h1>
+      <div class="zhang-quote">
+        <p>没有什么能够阻挡</p>
+        <p>你对自由的向往</p>
+        <p>天马行空的生涯</p>
+        <p>你的心了无牵挂</p>
+        <p>摘自《蓝莲花》</p>
+      </div>
+      <a class="zhang-login__music" href="#" data-demo-link="许巍音乐">
+        听更多许巍音乐
+        <svg class="zhang-icon" style="width:16px;height:16px"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+      </a>
+      <img class="zhang-login__bird" src="images/zhang_bird.svg" alt="水彩飞鸟插画">
+    </section>
+
+    <section class="zhang-login__card" aria-label="登录">
+      <div class="zhang-login__tabs" role="tablist">
+        <button type="button" class="zhang-login__tab is-active" role="tab" aria-selected="true" data-tab="pwd">QQ邮箱登录</button>
+        <button type="button" class="zhang-login__tab" role="tab" aria-selected="false" data-tab="qq">QQ登录</button>
+        <button type="button" class="zhang-login__tab" role="tab" aria-selected="false" data-tab="wx">微信登录</button>
+      </div>
+
+      <!-- 密码登录 -->
+      <div class="zhang-login__panel" data-panel="pwd">
+        <h2>密码登录</h2>
+        <p class="zhang-login__tip">推荐使用<a class="zhang-link" href="#" data-demo-link="快捷登录">快捷登录</a>，防止盗号。</p>
+
+        <form id="zhangLoginForm" novalidate>
+          <div class="zhang-field zhang-login__field">
+            <input class="zhang-input" type="text" id="zhangAccount" name="account" placeholder="支持QQ号/邮箱/手机号登录" autocomplete="username" maxlength="40">
+          </div>
+          <div class="zhang-field zhang-login__field" style="margin-top:12px">
+            <input class="zhang-input" type="password" id="zhangPassword" name="password" placeholder="请输入密码" autocomplete="current-password" maxlength="20" style="padding-right:46px">
+            <button type="button" class="zhang-icon-btn" id="zhangTogglePwd" title="显示/隐藏密码" style="position:absolute;right:4px;top:8px">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-eye"></use></svg>
+            </button>
+          </div>
+          <div class="zhang-field" style="margin-top:12px">
+            <div class="zhang-captcha-row">
+              <input class="zhang-input" type="text" id="zhangCaptchaInput" placeholder="请输入图形验证码" maxlength="4" autocomplete="off">
+              <canvas class="zhang-captcha" id="zhangCaptcha" width="118" height="54" title="点击刷新验证码"></canvas>
+            </div>
+          </div>
+          <span class="zhang-field__error" id="zhangLoginError"></span>
+          <button type="submit" class="zhang-login__btn" id="zhangLoginBtn">登 录</button>
+        </form>
+
+        <div class="zhang-login__links">
+          <a href="#" data-demo-link="找回密码">找回密码</a>
+          <a href="register.html">注册账号</a>
+          <a href="#" data-demo-link="意见反馈">意见反馈</a>
+        </div>
+
+        <div class="zhang-login__divider"></div>
+
+        <div class="zhang-permissions">
+          <div class="zhang-permissions__head">
+            <input type="checkbox" class="zhang-check zhang-check--round" id="zhangPermAll">
+            <label for="zhangPermAll" class="zhang-link">全选</label>
+            <span>QQ邮箱 将获取以下权限：</span>
+          </div>
+          <div class="zhang-permissions__item">
+            <input type="checkbox" class="zhang-check zhang-check--round" id="zhangPerm1" checked>
+            <label for="zhangPerm1">使用你的QQ头像、昵称信息</label>
+          </div>
+          <div class="zhang-permissions__item">
+            <input type="checkbox" class="zhang-check zhang-check--round" id="zhangPerm2">
+            <label for="zhangPerm2">你的QQ好友关系</label>
+          </div>
+          <p class="zhang-agreement">授权即同意<a href="#" data-demo-link="服务协议">服务协议</a>和<a href="#" data-demo-link="QQ隐私保护指引">QQ隐私保护指引</a></p>
+        </div>
+
+        <p class="zhang-demo-tip">演示账号：<b>2157132028@qq.com</b>　密码：<b>123456</b>　（验证码为右侧图片内容，点击图片可刷新）</p>
+
+        <div class="zhang-login__foot">
+          <label><input type="checkbox" class="zhang-check" id="zhangRemember">下次自动登录</label>
+          <a class="zhang-help-link" href="#" data-demo-link="帮助中心">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-help"></use></svg>帮助
+          </a>
+        </div>
+      </div>
+
+      <!-- QQ 扫码登录 -->
+      <div class="zhang-login__panel zhang-qr-panel" data-panel="qq" hidden>
+        <h2>QQ登录</h2>
+        <p class="zhang-login__tip">打开手机QQ，扫一扫登录邮箱</p>
+        <div class="zhang-qr-box"><canvas id="zhangQrCanvas" width="170" height="170"></canvas></div>
+        <p>扫码后请在手机上确认登录</p>
+        <button type="button" class="zhang-btn zhang-btn--primary" data-scan-login style="margin-top:8px">模拟扫码成功（演示）</button>
+      </div>
+
+      <!-- 微信登录 -->
+      <div class="zhang-login__panel zhang-qr-panel" data-panel="wx" hidden>
+        <h2>微信登录</h2>
+        <p class="zhang-login__tip">使用微信扫一扫，快速登录邮箱</p>
+        <div class="zhang-qr-box"><canvas id="zhangWxCanvas" width="170" height="170"></canvas></div>
+        <p>扫码后请在微信中确认登录</p>
+        <button type="button" class="zhang-btn zhang-btn--primary" data-scan-login style="margin-top:8px">模拟扫码成功（演示）</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_login.js"></script>
+</body>
+</html>

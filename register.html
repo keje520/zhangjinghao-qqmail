@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册账号 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站注册页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+</head>
+<body class="zhang-register-page">
+  <header class="zhang-site-header">
+    <a class="zhang-logo" href="index.html" aria-label="返回登录">
+      <span class="zhang-logo__mark">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <defs>
+            <linearGradient id="zhangLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#59a4ff"></stop>
+              <stop offset="1" stop-color="#1c62e8"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#zhangLogoGrad)"></rect>
+          <path d="M10 27V15.5l10 7.6 10-7.6V27" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="30.5" cy="11" r="3.4" fill="#ffb02e"></circle>
+        </svg>
+      </span>
+      <span class="zhang-logo__text">QQ邮箱<em>mail.qq.com</em></span>
+    </a>
+    <nav class="zhang-site-nav" aria-label="站点导航">
+      <a href="index.html">登录</a>
+      <a href="#" data-demo-link="帮助中心">帮助</a>
+    </nav>
+  </header>
+
+  <main class="zhang-register">
+    <div class="zhang-register__head">
+      <h1>注册 QQ 邮箱账号</h1>
+      <p>注册后可同步使用邮件、通讯录、日历与文件云盘</p>
+    </div>
+
+    <form id="zhangRegisterForm" novalidate>
+      <div class="zhang-field">
+        <input class="zhang-input" type="text" id="zhangRegQq" placeholder="请输入 QQ 号（5-12 位数字）" maxlength="12" autocomplete="username">
+        <span class="zhang-field__error" data-error="qq"></span>
+      </div>
+
+      <div class="zhang-field" style="margin-top:8px">
+        <input class="zhang-input" type="text" id="zhangRegMail" placeholder="邮箱地址（根据 QQ 号自动生成）" readonly style="background:#f8fafd;color:#6b7686">
+      </div>
+
+      <div class="zhang-field">
+        <input class="zhang-input" type="text" id="zhangRegNick" placeholder="昵称（2-12 个字符）" maxlength="12">
+        <span class="zhang-field__error" data-error="nick"></span>
+      </div>
+
+      <div class="zhang-field">
+        <input class="zhang-input" type="password" id="zhangRegPwd" placeholder="设置密码（6-20 位，含字母和数字）" maxlength="20" autocomplete="new-password">
+        <div class="zhang-strength" id="zhangStrength" hidden>
+          <div class="zhang-strength__bar"><span></span></div>
+          <span class="zhang-strength__text">弱</span>
+        </div>
+        <span class="zhang-field__error" data-error="pwd"></span>
+      </div>
+
+      <div class="zhang-field">
+        <input class="zhang-input" type="password" id="zhangRegPwd2" placeholder="确认密码" maxlength="20" autocomplete="new-password">
+        <span class="zhang-field__error" data-error="pwd2"></span>
+      </div>
+
+      <div class="zhang-field">
+        <div class="zhang-captcha-row">
+          <input class="zhang-input" type="text" id="zhangRegCaptchaInput" placeholder="请输入图形验证码" maxlength="4" autocomplete="off">
+          <canvas class="zhang-captcha" id="zhangRegCaptcha" width="118" height="54" title="点击刷新验证码"></canvas>
+        </div>
+        <span class="zhang-field__error" data-error="captcha"></span>
+      </div>
+
+      <label class="zhang-register__agree">
+        <input type="checkbox" class="zhang-check" id="zhangRegAgree">
+        <span>我已阅读并同意<a class="zhang-link" href="#" data-demo-link="服务协议">《QQ邮箱服务协议》</a>与<a class="zhang-link" href="#" data-demo-link="隐私保护指引">《隐私保护指引》</a></span>
+      </label>
+      <span class="zhang-field__error" data-error="agree"></span>
+
+      <button type="submit" class="zhang-register__submit" id="zhangRegBtn">立即注册</button>
+    </form>
+
+    <p class="zhang-register__foot">已有账号？<a class="zhang-link" href="index.html">直接登录</a></p>
+  </main>
+
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_register.js"></script>
+</body>
+</html>

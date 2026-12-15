@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>收件箱 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站收件箱页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="mail">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main">
+      <!-- 顶部栏 -->
+      <header class="zhang-topbar">
+        <div class="zhang-search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="text" class="zhang-search__input" id="zhangSearchInput" placeholder="搜索" autocomplete="off" aria-label="搜索邮件">
+          <div class="zhang-search__history" id="zhangSearchHistory"></div>
+        </div>
+
+        <button type="button" class="zhang-vip" id="zhangVipBtn">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-vip"></use></svg>
+          开通 VIP 会员，让邮箱更好用
+          <svg class="zhang-icon zhang-vip__arrow"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+        </button>
+
+        <div class="zhang-user" id="zhangUserChip">
+          <span class="zhang-avatar zhang-avatar--top" data-user-avatar>子</span>
+          <span class="zhang-user__meta">
+            <span data-user-name>子衿 · 2157132028@qq.com</span>
+            <span class="zhang-user__tag">普通用户</span>
+          </span>
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+        </div>
+
+        <button type="button" class="zhang-icon-btn" id="zhangSettingsBtn" title="设置">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-settings"></use></svg>
+        </button>
+      </header>
+
+      <!-- 邮件列表面板 -->
+      <section class="zhang-panel" aria-label="邮件列表">
+        <div class="zhang-mail-toolbar">
+          <input type="checkbox" class="zhang-check" id="zhangSelectAll" title="全选当前页">
+          <h1 class="zhang-mail-title">
+            <span id="zhangFolderTitle">收件箱</span>
+            <button type="button" class="zhang-icon-btn" id="zhangListSetting" title="列表显示设置">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-menu"></use></svg>
+            </button>
+          </h1>
+
+          <div class="zhang-toolbar__actions">
+            <button type="button" class="zhang-mini-btn" data-act="delete">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-trash"></use></svg>删除
+            </button>
+            <button type="button" class="zhang-mini-btn" data-act="forward">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-forward"></use></svg>转发
+            </button>
+            <button type="button" class="zhang-mini-btn" data-act="report">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-report"></use></svg>举报
+            </button>
+            <button type="button" class="zhang-mini-btn" data-act="readall">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-mail-open"></use></svg>全部已读
+            </button>
+            <button type="button" class="zhang-mini-btn" id="zhangMoreBtn">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-more"></use></svg>更多
+            </button>
+          </div>
+
+          <div class="zhang-toolbar__right">
+            <div class="zhang-select-wrap">
+              <button type="button" class="zhang-month" id="zhangMonthBtn">
+                <span id="zhangMonthLabel">全部时间</span>
+                <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+              </button>
+              <div class="zhang-select-menu" id="zhangMonthMenu"></div>
+            </div>
+            <button type="button" class="zhang-icon-btn" id="zhangDensityBtn" title="切换紧凑模式">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-layout"></use></svg>
+            </button>
+          </div>
+
+          <div class="zhang-dropdown" id="zhangMoreMenu" style="top:64px;right:120px"></div>
+          <div class="zhang-dropdown" id="zhangListMenu" style="top:64px;left:120px;min-width:190px"></div>
+        </div>
+
+        <div class="zhang-mail-list" id="zhangMailList" role="list"></div>
+
+        <footer class="zhang-mail-footer" id="zhangMailFooter"></footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/zhang_mail.js"></script>
+</body>
+</html>
