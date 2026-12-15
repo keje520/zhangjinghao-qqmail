@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邮件详情 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站邮件详情页，通过 URL 传参按 id 加载（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="detail">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main">
+      <header class="zhang-topbar">
+        <div class="zhang-search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="text" class="zhang-search__input" id="zhangSearchInput" placeholder="搜索" autocomplete="off" aria-label="搜索邮件">
+        </div>
+        <button type="button" class="zhang-vip" id="zhangVipBtn">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-vip"></use></svg>
+          开通 VIP 会员，让邮箱更好用
+          <svg class="zhang-icon zhang-vip__arrow"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="zhang-user" id="zhangUserChip">
+          <span class="zhang-avatar zhang-avatar--top" data-user-avatar>子</span>
+          <span class="zhang-user__meta">
+            <span data-user-name>子衿 · 2157132028@qq.com</span>
+            <span class="zhang-user__tag">普通用户</span>
+          </span>
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+        </div>
+        <button type="button" class="zhang-icon-btn" id="zhangSettingsBtn" title="设置">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-settings"></use></svg>
+        </button>
+      </header>
+
+      <section class="zhang-detail" id="zhangDetail" aria-label="邮件详情">
+        <div class="zhang-empty"><svg class="zhang-icon"><use href="images/zhang_icons.svg#i-mail-open"></use></svg><span>正在加载邮件…</span></div>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" class="zhang-back-top" id="zhangBackTop" title="返回顶部">
+    <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+  </button>
+
+  <script src="js/zhang_detail.js"></script>
+</body>
+</html>

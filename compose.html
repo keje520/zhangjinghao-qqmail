@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写信 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站写信页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="compose">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main">
+      <header class="zhang-topbar">
+        <div class="zhang-search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="text" class="zhang-search__input" id="zhangSearchInput" placeholder="搜索" autocomplete="off" aria-label="搜索邮件">
+        </div>
+        <button type="button" class="zhang-vip" id="zhangVipBtn">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-vip"></use></svg>
+          开通 VIP 会员，让邮箱更好用
+          <svg class="zhang-icon zhang-vip__arrow"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="zhang-user" id="zhangUserChip">
+          <span class="zhang-avatar zhang-avatar--top" data-user-avatar>子</span>
+          <span class="zhang-user__meta">
+            <span data-user-name>子衿 · 2157132028@qq.com</span>
+            <span class="zhang-user__tag">普通用户</span>
+          </span>
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+        </div>
+        <button type="button" class="zhang-icon-btn" id="zhangSettingsBtn" title="设置">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-settings"></use></svg>
+        </button>
+      </header>
+
+      <section class="zhang-compose" aria-label="写邮件">
+        <div class="zhang-compose__head">
+          <h1>写邮件</h1>
+          <span class="zhang-ai-write" id="zhangAiWrite" role="button" tabindex="0">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-ai"></use></svg>AI 写信助手
+          </span>
+          <div class="zhang-compose__head-right">
+            <span id="zhangDraftState">未保存</span>
+            <button type="button" class="zhang-icon-btn" id="zhangCloseCompose" title="关闭">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-close"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="zhang-compose__field">
+          <span class="zhang-compose__label">收件人</span>
+          <input type="text" id="zhangComposeTo" list="zhangContactList" placeholder="请输入收件人邮箱，多个邮箱用英文逗号分隔" autocomplete="off">
+          <datalist id="zhangContactList"></datalist>
+          <button type="button" class="zhang-compose__cc" id="zhangToggleCc">抄送 / 密送</button>
+        </div>
+
+        <div class="zhang-compose__field zhang-compose__cc-row" id="zhangCcRow">
+          <span class="zhang-compose__label">抄送</span>
+          <input type="text" id="zhangComposeCc" placeholder="抄送人（选填）" autocomplete="off">
+        </div>
+
+        <div class="zhang-compose__field zhang-compose__cc-row" id="zhangBccRow">
+          <span class="zhang-compose__label">密送</span>
+          <input type="text" id="zhangComposeBcc" placeholder="密送人（选填）" autocomplete="off">
+        </div>
+
+        <div class="zhang-compose__field">
+          <span class="zhang-compose__label">主题</span>
+          <input type="text" id="zhangComposeSubject" placeholder="请输入邮件主题" maxlength="80">
+        </div>
+
+        <div class="zhang-editor-toolbar" role="toolbar" aria-label="编辑工具栏">
+          <button type="button" data-cmd="bold" title="加粗"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="斜体"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="下划线"><u>U</u></button>
+          <button type="button" data-cmd="strikeThrough" title="删除线"><s>S</s></button>
+          <span class="zhang-editor-toolbar__gap"></span>
+          <button type="button" data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
+          <button type="button" data-cmd="insertOrderedList" title="有序列表">1. 列表</button>
+          <button type="button" data-cmd="formatBlock" data-value="blockquote" title="引用">“ 引用</button>
+          <span class="zhang-editor-toolbar__gap"></span>
+          <button type="button" data-cmd="createLink" title="插入链接">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-link"></use></svg>
+          </button>
+          <button type="button" data-cmd="removeFormat" title="清除格式">清除</button>
+          <span class="zhang-editor-toolbar__gap"></span>
+          <button type="button" id="zhangAttachBtn" title="添加附件">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-paperclip"></use></svg>附件
+          </button>
+          <input type="file" id="zhangAttachInput" multiple hidden>
+        </div>
+
+        <div class="zhang-editor" id="zhangEditor" contenteditable="true" data-placeholder="请输入邮件正文……"></div>
+        <div class="zhang-chip-list" id="zhangAttachList" style="padding:0 22px"></div>
+
+        <div class="zhang-compose__foot">
+          <button type="button" class="zhang-compose__send" id="zhangSendBtn">发送</button>
+          <button type="button" class="zhang-btn" id="zhangSaveDraftBtn">存草稿</button>
+          <button type="button" class="zhang-btn" id="zhangDiscardBtn">舍弃</button>
+          <div class="zhang-compose__foot-right">
+            <span id="zhangWordCount">0 字</span>
+            <span>·</span>
+            <span>Ctrl + Enter 快速发送</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/zhang_compose.js"></script>
+</body>
+</html>
