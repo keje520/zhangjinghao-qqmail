@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通讯录 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站通讯录页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="contacts">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main">
+      <header class="zhang-topbar">
+        <div class="zhang-search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="text" class="zhang-search__input" id="zhangSearchInput" placeholder="搜索邮件" autocomplete="off" aria-label="搜索邮件">
+        </div>
+        <button type="button" class="zhang-vip" id="zhangVipBtn">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-vip"></use></svg>
+          开通 VIP 会员，让邮箱更好用
+          <svg class="zhang-icon zhang-vip__arrow"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="zhang-user" id="zhangUserChip">
+          <span class="zhang-avatar zhang-avatar--top" data-user-avatar>子</span>
+          <span class="zhang-user__meta">
+            <span data-user-name>子衿 · 2157132028@qq.com</span>
+            <span class="zhang-user__tag">普通用户</span>
+          </span>
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+        </div>
+        <button type="button" class="zhang-icon-btn" id="zhangSettingsBtn" title="设置">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-settings"></use></svg>
+        </button>
+      </header>
+
+      <section class="zhang-contacts-panel" aria-label="通讯录">
+        <div class="zhang-section-head">
+          <h1>通讯录</h1>
+          <span class="zhang-section-head__count" id="zhangContactCount">0 位联系人</span>
+          <div class="zhang-section-head__right">
+            <div class="zhang-search" style="max-width:240px">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+              <input type="text" class="zhang-search__input" id="zhangContactSearch" placeholder="搜索联系人" autocomplete="off">
+            </div>
+            <button type="button" class="zhang-btn zhang-btn--primary" id="zhangAddContactBtn">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-plus"></use></svg>添加联系人
+            </button>
+          </div>
+        </div>
+
+        <div class="zhang-contacts-tabs" id="zhangContactTabs"></div>
+        <div class="zhang-contacts-grid" id="zhangContactGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/zhang_contacts.js"></script>
+</body>
+</html>

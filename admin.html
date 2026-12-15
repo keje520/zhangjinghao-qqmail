@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站后台管理（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="stylesheet" href="css/zhang_admin.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="admin">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main zhang-main--admin">
+      <header class="zhang-topbar zhang-topbar--admin">
+        <div class="zhang-admin__heading">
+          <h1>后台管理</h1>
+          <span class="zhang-admin__sub">邮件 / 联系人 / 用户 三实体维护与数据看板</span>
+        </div>
+        <div class="zhang-admin__top-actions">
+          <a class="zhang-mini-btn" href="mail.html">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-arrow-left"></use></svg>返回邮箱
+          </a>
+          <button type="button" class="zhang-mini-btn" id="zhangAdminRefresh">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-refresh"></use></svg>刷新数据
+          </button>
+        </div>
+      </header>
+
+      <div class="zhang-admin" data-scroll-root>
+        <!-- 指标卡 -->
+        <section class="zhang-admin__stats" aria-label="数据概览">
+          <article class="zhang-stat-card">
+            <span class="zhang-stat-card__icon"><svg class="zhang-icon"><use href="images/zhang_icons.svg#i-inbox"></use></svg></span>
+            <div><p class="zhang-stat-card__label">邮件总数</p><strong id="zhangStatMails">--</strong></div>
+          </article>
+          <article class="zhang-stat-card">
+            <span class="zhang-stat-card__icon zhang-stat-card__icon--green"><svg class="zhang-icon"><use href="images/zhang_icons.svg#i-contacts"></use></svg></span>
+            <div><p class="zhang-stat-card__label">联系人</p><strong id="zhangStatContacts">--</strong></div>
+          </article>
+          <article class="zhang-stat-card">
+            <span class="zhang-stat-card__icon zhang-stat-card__icon--purple"><svg class="zhang-icon"><use href="images/zhang_icons.svg#i-user"></use></svg></span>
+            <div><p class="zhang-stat-card__label">注册用户</p><strong id="zhangStatUsers">--</strong></div>
+          </article>
+          <article class="zhang-stat-card">
+            <span class="zhang-stat-card__icon zhang-stat-card__icon--orange"><svg class="zhang-icon"><use href="images/zhang_icons.svg#i-mail-open"></use></svg></span>
+            <div><p class="zhang-stat-card__label">未读邮件</p><strong id="zhangStatUnread">--</strong></div>
+          </article>
+        </section>
+
+        <!-- 图表 -->
+        <section class="zhang-admin__charts" aria-label="统计图表">
+          <article class="zhang-chart-card">
+            <header><h2>各文件夹邮件量</h2><span>Canvas 柱状图</span></header>
+            <canvas id="zhangChartFolder" width="520" height="220" aria-label="各文件夹邮件量柱状图"></canvas>
+          </article>
+          <article class="zhang-chart-card">
+            <header><h2>近 14 天邮件趋势</h2><span>Canvas 折线图</span></header>
+            <canvas id="zhangChartTrend" width="520" height="220" aria-label="近 14 天邮件趋势折线图"></canvas>
+          </article>
+          <article class="zhang-chart-card">
+            <header><h2>收件箱阅读情况</h2><span>Canvas 环形图</span></header>
+            <canvas id="zhangChartRead" width="320" height="220" aria-label="收件箱阅读情况环形图"></canvas>
+          </article>
+        </section>
+
+        <!-- 数据表 -->
+        <section class="zhang-admin__panel">
+          <div class="zhang-admin__tabs" role="tablist">
+            <button type="button" class="zhang-admin__tab is-active" data-tab="mail" role="tab">邮件管理</button>
+            <button type="button" class="zhang-admin__tab" data-tab="contact" role="tab">联系人管理</button>
+            <button type="button" class="zhang-admin__tab" data-tab="user" role="tab">用户管理</button>
+          </div>
+
+          <div class="zhang-admin__toolbar">
+            <label class="zhang-admin__search">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+              <input type="search" id="zhangAdminSearch" placeholder="搜索当前列表" autocomplete="off">
+            </label>
+            <span class="zhang-admin__count" id="zhangAdminCount">共 0 条</span>
+            <button type="button" class="zhang-admin__add" id="zhangAdminAdd">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-plus"></use></svg>新增
+            </button>
+          </div>
+
+          <div class="zhang-admin__table-wrap">
+            <table class="zhang-admin__table">
+              <thead id="zhangAdminThead"></thead>
+              <tbody id="zhangAdminTbody"></tbody>
+            </table>
+          </div>
+
+          <footer class="zhang-admin__pager">
+            <button type="button" class="zhang-mini-btn" id="zhangAdminPrev">上一页</button>
+            <span id="zhangAdminPage">第 1 / 1 页</span>
+            <button type="button" class="zhang-mini-btn" id="zhangAdminNext">下一页</button>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="zhang-modal" id="zhangAdminModal" hidden>
+    <div class="zhang-modal__mask" data-close></div>
+    <div class="zhang-modal__card zhang-admin__modal" role="dialog" aria-modal="true" aria-labelledby="zhangAdminModalTitle">
+      <header class="zhang-modal__head">
+        <h2 id="zhangAdminModalTitle">编辑</h2>
+        <button type="button" class="zhang-icon-btn" data-close aria-label="关闭">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-close"></use></svg>
+        </button>
+      </header>
+      <form id="zhangAdminForm" novalidate>
+        <div class="zhang-admin__fields" id="zhangAdminFields"></div>
+        <p class="zhang-field__error" id="zhangAdminError"></p>
+        <footer class="zhang-modal__foot">
+          <button type="button" class="zhang-btn zhang-btn--ghost" data-close>取消</button>
+          <button type="submit" class="zhang-btn">保存</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/zhang_admin.js"></script>
+</body>
+</html>

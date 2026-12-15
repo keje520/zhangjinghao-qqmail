@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - QQ邮箱</title>
+  <meta name="description" content="QQ邮箱仿站个人中心页（张景皓 24001010227）">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script>zhang_guard();</script>
+</head>
+<body class="zhang-app-page" data-page="profile">
+  <div class="zhang-app">
+    <aside class="zhang-sidebar" id="zhangSidebar"></aside>
+
+    <main class="zhang-main">
+      <header class="zhang-topbar">
+        <div class="zhang-search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="text" class="zhang-search__input" id="zhangSearchInput" placeholder="搜索邮件" autocomplete="off" aria-label="搜索邮件">
+        </div>
+        <button type="button" class="zhang-vip" id="zhangVipBtn">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-vip"></use></svg>
+          开通 VIP 会员，让邮箱更好用
+          <svg class="zhang-icon zhang-vip__arrow"><use href="images/zhang_icons.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="zhang-user" id="zhangUserChip">
+          <span class="zhang-avatar zhang-avatar--top" data-user-avatar>子</span>
+          <span class="zhang-user__meta">
+            <span data-user-name>子衿 · 2157132028@qq.com</span>
+            <span class="zhang-user__tag">普通用户</span>
+          </span>
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-chevron-down"></use></svg>
+        </div>
+        <button type="button" class="zhang-icon-btn" id="zhangSettingsBtn" title="设置">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-settings"></use></svg>
+        </button>
+      </header>
+
+      <section class="zhang-profile" aria-label="个人中心">
+        <div class="zhang-profile__hero">
+          <div class="zhang-profile__avatar-wrap">
+            <span class="zhang-avatar zhang-avatar--lg" id="zhangProfileAvatar">子</span>
+            <button type="button" class="zhang-profile__camera" id="zhangAvatarBtn" title="更换头像">
+              <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-image"></use></svg>
+            </button>
+            <input type="file" id="zhangAvatarInput" accept="image/*" hidden>
+          </div>
+          <div class="zhang-profile__info">
+            <h1><span id="zhangProfileName">子衿</span><span class="zhang-profile__badge">普通用户</span></h1>
+            <p><span id="zhangProfileAccount">2157132028@qq.com</span> · 注册于 <span id="zhangProfileCreated">2026-03-01</span></p>
+          </div>
+        </div>
+
+        <div class="zhang-profile__tabs" role="tablist">
+          <button type="button" class="zhang-profile__tab is-active" data-tab="account" role="tab">账号资料</button>
+          <button type="button" class="zhang-profile__tab" data-tab="security" role="tab">安全设置</button>
+          <button type="button" class="zhang-profile__tab" data-tab="storage" role="tab">存储空间</button>
+        </div>
+
+        <div class="zhang-profile__body">
+          <!-- 账号资料 -->
+          <div class="zhang-tab-pane is-active" data-pane="account">
+            <form id="zhangProfileForm" novalidate>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">昵称</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" id="zhangInputNick" maxlength="12" placeholder="请输入昵称">
+                  <p class="zhang-form-row__hint">2-12 个字符，会显示在邮件的发件人位置</p>
+                </div>
+              </div>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">个性签名</span>
+                <div class="zhang-form-row__control">
+                  <textarea class="zhang-textarea" id="zhangInputSign" rows="3" maxlength="60" placeholder="写一句想说的话"></textarea>
+                  <p class="zhang-form-row__hint">最多 60 个字符</p>
+                </div>
+              </div>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">邮箱账号</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" id="zhangInputAccount" disabled style="background:#f8fafd;color:#8a95a6">
+                </div>
+              </div>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">QQ 号</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" id="zhangInputQq" disabled style="background:#f8fafd;color:#8a95a6">
+                </div>
+              </div>
+              <div class="zhang-form-actions">
+                <button type="submit" class="zhang-btn zhang-btn--primary">保存修改</button>
+                <button type="button" class="zhang-btn" id="zhangResetProfile">还原</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 安全设置 -->
+          <div class="zhang-tab-pane" data-pane="security">
+            <form id="zhangPwdForm" novalidate>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">原密码</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" type="password" id="zhangOldPwd" placeholder="请输入当前密码" autocomplete="current-password">
+                  <span class="zhang-field__error" data-error="old"></span>
+                </div>
+              </div>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">新密码</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" type="password" id="zhangNewPwd" placeholder="6-20 位，需包含字母和数字" autocomplete="new-password">
+                  <span class="zhang-field__error" data-error="new"></span>
+                </div>
+              </div>
+              <div class="zhang-form-row">
+                <span class="zhang-form-row__label">确认密码</span>
+                <div class="zhang-form-row__control">
+                  <input class="zhang-input" type="password" id="zhangNewPwd2" placeholder="再次输入新密码" autocomplete="new-password">
+                  <span class="zhang-field__error" data-error="confirm"></span>
+                </div>
+              </div>
+              <div class="zhang-form-actions">
+                <button type="submit" class="zhang-btn zhang-btn--primary">修改密码</button>
+              </div>
+            </form>
+
+            <div style="margin-top:28px;padding-top:22px;border-top:1px solid #f2f5fa;max-width:560px">
+              <div class="zhang-form-row" style="align-items:center">
+                <span class="zhang-form-row__label">登录保护</span>
+                <div class="zhang-form-row__control" style="display:flex;align-items:center;gap:10px">
+                  <input type="checkbox" class="zhang-check" id="zhangLoginProtect" checked>
+                  <label for="zhangLoginProtect" style="font-size:13.5px;color:#5b6675">异地登录时需要二次验证（演示）</label>
+                </div>
+              </div>
+              <div class="zhang-form-actions" style="margin-left:110px">
+                <button type="button" class="zhang-btn" id="zhangLogoutBtn">退出登录</button>
+                <button type="button" class="zhang-btn" id="zhangResetDemo">恢复演示数据</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 存储空间 -->
+          <div class="zhang-tab-pane" data-pane="storage">
+            <div class="zhang-storage">
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <strong style="font-size:20px" id="zhangUsedText">0 MB</strong>
+                <span style="font-size:13px;color:#8a95a6">已使用 / 共 1 GB</span>
+              </div>
+              <div class="zhang-storage__bar"><span id="zhangStorageBar"></span></div>
+              <div class="zhang-storage__meta">
+                <span>邮件与附件</span>
+                <span id="zhangStoragePercent">0%</span>
+              </div>
+              <div class="zhang-storage__list" id="zhangStorageList"></div>
+              <div class="zhang-form-actions" style="margin-left:0;margin-top:22px">
+                <button type="button" class="zhang-btn zhang-btn--primary" id="zhangCleanDeleted">清理已删除邮件</button>
+                <button type="button" class="zhang-btn" id="zhangRefreshStorage">刷新统计</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/zhang_profile.js"></script>
+</body>
+</html>
