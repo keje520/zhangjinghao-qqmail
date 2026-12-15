@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "groups": ["全部", "同学", "老师", "工作"],
+  "contacts": [
+    { "id": "c1", "name": "陈玲", "email": "chenling0321@qq.com", "group": "同学", "phone": "138****0321", "note": "攀枝花学院 汉语言文学" },
+    { "id": "c2", "name": "李昊", "email": "lihao2024@qq.com", "group": "同学", "phone": "159****2048", "note": "机器人社团 · 电控" },
+    { "id": "c3", "name": "王建国老师", "email": "wangjianguo@neusoft.edu.cn", "group": "老师", "phone": "0411-****208", "note": "高级网页设计I 任课教师" },
+    { "id": "c4", "name": "赵敏", "email": "zhaomin@neusoft.edu.cn", "group": "老师", "phone": "0411-****316", "note": "辅导员" },
+    { "id": "c5", "name": "孙悦", "email": "sunyue0220@163.com", "group": "同学", "phone": "186****7720", "note": "2 班学委" },
+    { "id": "c6", "name": "刘洋", "email": "liuyang_dev@qq.com", "group": "工作", "phone": "135****6688", "note": "前端实习 · 学长" },
+    { "id": "c7", "name": "张海峰", "email": "zhanghaifeng@163.com", "group": "工作", "phone": "137****5533", "note": "潍坊 · 项目合作" },
+    { "id": "c8", "name": "周子涵", "email": "zhouzihan@qq.com", "group": "同学", "phone": "188****9012", "note": "同寝室友" }
+  ]
+}
