@@ -396,7 +396,7 @@
         '</div>';
       html += '<div class="zhang-admin__field zhang-admin__field--row">' +
         '<div><label>分组</label><select name="group">' +
-        ['同学', '老师', '同事', '家人', '其他'].map(function (g) {
+        ['同学', '老师', '同事', '家人', '工作', '其他'].map(function (g) {
           return '<option value="' + g + '"' + (c.group === g ? ' selected' : '') + '>' + g + '</option>';
         }).join('') + '</select></div>' +
         '<div><label>电话</label><input name="phone" maxlength="20" value="' + ui.escape(c.phone || '') + '"></div>' +

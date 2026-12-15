@@ -5,3 +5,6 @@ node_modules/
 Thumbs.db
 .vscode/
 server.log
+
+docs/evidence/
+shots/ev_*.png
