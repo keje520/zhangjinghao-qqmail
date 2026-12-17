@@ -258,11 +258,15 @@
       '      <button type="button" class="zhang-apps__item" data-demo="中转站">' + zhang_icon('transfer') + '中转站</button>' +
       '      <button type="button" class="zhang-apps__item" data-demo="发票助手">' + zhang_icon('invoice') + '发票<span class="zhang-apps__tag">发票助手已升级</span><span class="zhang-dot"></span></button>' +
       '      <button type="button" class="zhang-apps__item" data-demo="附件管理">' + zhang_icon('paperclip') + '附件管理</button>' +
+      '      <button type="button" class="zhang-apps__item" data-demo="团队协作">' + zhang_icon('team', 'zhang-icon--fill') + '团队协作</button>' +
+      '      <button type="button" class="zhang-apps__item" data-demo="邮件标签">' + zhang_icon('tag', 'zhang-icon--fill') + '邮件标签</button>' +
       '    </div>' +
       '    <a class="zhang-apps__link" href="contacts.html">' + zhang_icon('contacts') + '通讯录</a>' +
       '    <button type="button" class="zhang-apps__link" data-demo="日历">' + zhang_icon('calendar') + '日历</button>' +
       '    <button type="button" class="zhang-apps__link" data-demo="记事本">' + zhang_icon('note') + '记事本</button>' +
       '    <button type="button" class="zhang-apps__link" data-demo="每日悦读">' + zhang_icon('mail-open') + '每日悦读<span class="zhang-dot"></span></button>' +
+      '    <button type="button" class="zhang-apps__link" data-demo="翻译">' + zhang_icon('translate', 'zhang-icon--fill') + '翻译</button>' +
+      '    <button type="button" class="zhang-apps__link" data-demo="帮助中心">' + zhang_icon('support', 'zhang-icon--fill') + '帮助中心</button>' +
       '    <a class="zhang-apps__link' + (page === 'admin' ? ' is-active' : '') + '" href="admin.html">' + zhang_icon('settings') + '后台管理</a>' +
       '  </div>' +
       '</div>';

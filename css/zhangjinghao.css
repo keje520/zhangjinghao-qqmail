@@ -109,6 +109,12 @@ img {
   vertical-align: middle;
 }
 
+/* iconfont.cn 面性图标：只填色不描边 */
+.zhang-icon--fill {
+  fill: currentColor;
+  stroke: none;
+}
+
 .zhang-logo {
   display: inline-flex;
   align-items: center;
@@ -1081,7 +1087,7 @@ img {
   flex-direction: column;
   width: 268px;
   flex: 0 0 268px;
-  padding: 18px 12px 22px;
+  padding: 18px 12px 14px;
   background: linear-gradient(180deg, #e9f2fd 0%, #f1f7fe 42%, #f7fbff 100%);
   overflow-y: auto;
   overflow-x: hidden;
@@ -1174,7 +1180,7 @@ img {
 }
 
 .zhang-sidebar__section {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .zhang-sidebar__title {
@@ -1190,7 +1196,7 @@ img {
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 40px;
+  height: 36px;
   padding: 0 12px;
   border: 0;
   border-radius: 8px;
@@ -1242,7 +1248,7 @@ img {
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 38px;
+  height: 32px;
   padding: 0 12px;
   border: 0;
   border-radius: 8px;

@@ -23,7 +23,7 @@
 | 行为层 | 原生 ES6（`const/let`、箭头函数、Promise、async/await、模板字符串） |
 | 数据层 | 前台：`data/*.json` 作为初始数据，`js/zhang_api.js` 封装 26 个接口（统一响应格式），写入 localStorage 持久化；后台：`server.py` + SQLite（`data/zhang_backend.db`），9 个 `/api/admin/*` 真实接口 |
 | 鉴权 | 登录返回 token 存入 localStorage / sessionStorage，页面头部统一拦截，未登录跳转登录页 |
-| 图标 | 本地 SVG Sprite（`images/zhang_icons.svg`），`<use>` 引用，45 个图标 |
+| 图标 | 本地 SVG Sprite（`images/zhang_icons.svg`），`<use>` 引用，50 个图标（其中团队协作、邮件标签、翻译、帮助中心、数据库 5 个取自 iconfont.cn，已本地化内嵌，无外链） |
 | 动效 | Canvas 粒子与图表、CSS transition、CSS animation、骨架屏、打字机效果 |
 
 目录结构：
@@ -198,5 +198,5 @@ SQLite 表：`admin_users`（管理员）、`admin_tokens`（登录令牌）、`
 ## 七、说明
 
 - 项目为课程练习作品，界面参考 QQ 邮箱，未使用其任何图片、字体或代码资源。
-- 侧边栏“文件云盘 / 日历 / 记事本 / 每日悦读 / VIP 会员”为界面对应入口，点击会给出演示提示；邮件核心功能均已实现并可操作。
+- 侧边栏“文件云盘 / 日历 / 记事本 / 每日悦读 / 团队协作 / 邮件标签 / 翻译 / 帮助中心 / VIP 会员”为界面对应入口，点击会给出演示提示；邮件核心功能均已实现并可操作。其中团队协作、邮件标签、翻译、帮助中心的图标取自阿里巴巴 iconfont 矢量图标库，已下载并内嵌到本地 Sprite，页面运行时不请求任何外部资源。
 - 前台 7 个页面的数据保存在浏览器 localStorage，点击“个人中心 → 安全设置 → 恢复演示数据”可恢复初始状态；后台管理页的数据保存在 `data/zhang_backend.db`（SQLite），删除该文件后重启服务会重新建库并导入种子数据。
