@@ -2,7 +2,7 @@
 
 > 作者：张景皓　学号：24001010227　班级：2 班　完成时间：2026-12-15
 >
-> 参考对象：QQ邮箱网页版（登录页、收件箱页）　端：PC 端　后端路径：路径 C（本地 JSON + 封装的 API 模块）
+> 参考对象：QQ邮箱网页版（登录页、收件箱页）　端：PC 端　数据层：前台为路径 C（本地 JSON + 封装的 API 模块），后台管理接入 Python + SQLite 真实后端
 >
 > 发布地址（本机常驻服务）：**http://127.0.0.1:8123/index.html**
 
@@ -21,7 +21,7 @@
 | 结构层 | HTML5 语义化标签，每页含页头、主体、页脚，统一 viewport |
 | 样式层 | 外部样式 `css/zhangjinghao.css` 与 `css/zhang_admin.css`，Flex + Grid 布局，CSS 变量统一配色 |
 | 行为层 | 原生 ES6（`const/let`、箭头函数、Promise、async/await、模板字符串） |
-| 数据层 | `data/*.json` 作为初始数据，`js/zhang_api.js` 封装 26 个接口（统一响应格式），写入 localStorage 持久化 |
+| 数据层 | 前台：`data/*.json` 作为初始数据，`js/zhang_api.js` 封装 26 个接口（统一响应格式），写入 localStorage 持久化；后台：`server.py` + SQLite（`data/zhang_backend.db`），9 个 `/api/admin/*` 真实接口 |
 | 鉴权 | 登录返回 token 存入 localStorage / sessionStorage，页面头部统一拦截，未登录跳转登录页 |
 | 图标 | 本地 SVG Sprite（`images/zhang_icons.svg`），`<use>` 引用，45 个图标 |
 | 动效 | Canvas 粒子与图表、CSS transition、CSS animation、骨架屏、打字机效果 |
@@ -38,7 +38,7 @@ qqmail/
 ├── contacts.html       通讯录
 ├── profile.html        个人中心
 ├── admin.html          后台管理（3 实体 CRUD + 仪表盘）
-├── server.py           本地服务器（127.0.0.1:8123，关闭缓存）
+├── server.py           本地服务器（127.0.0.1:8123，静态资源 + /api/admin 真实接口 + SQLite）
 ├── start.bat           一键启动（检测端口并拉起服务后打开页面）
 ├── README.md
 ├── agents.md           项目规范（命名 / 目录 / 代码风格）
@@ -55,10 +55,12 @@ qqmail/
 │   ├── zhang_compose.js    写信
 │   ├── zhang_contacts.js   通讯录
 │   ├── zhang_profile.js    个人中心
-│   └── zhang_admin.js      后台管理
+│   ├── zhang_admin.js      后台管理
+│   └── zhang_admin_api.js  后台真实接口适配层（token、登录遮罩、CRUD 转发）
 ├── data/
 │   ├── zhang_mails.json    邮件数据（31 封，含收件箱 / 已发送 / 草稿 / 已删除 / 垃圾箱）
-│   └── zhang_contacts.json 通讯录数据（8 位联系人）
+│   ├── zhang_contacts.json 通讯录数据（8 位联系人）
+│   └── zhang_backend.db    SQLite 数据库（后台真实数据，首次启动自动建表并导入种子数据）
 ├── images/
 │   ├── zhang_icons.svg     本地图标库
 │   ├── zhang_bird.svg      登录页手绘飞鸟插画
@@ -116,8 +118,10 @@ qqmail/
 
 ### 6. 后台管理（admin.html）
 - 三个实体：邮件（增删改查）、联系人（增删改查）、用户（改、删）
-- 顶部四张指标卡（邮件总数 / 联系人 / 用户 / 未读），三张 Canvas 图表（文件夹分布环形图、收发趋势折线图、联系人分组柱状图）
-- 表格搜索、分页、行内编辑弹窗，操作即时写回 localStorage
+- 顶部四张指标卡（邮件总数 / 联系人 / 用户 / 未读），三张 Canvas 图表（各文件夹邮件量 / 近 14 天邮件趋势 / 阅读情况环形图）
+- 表格搜索、分页、行内编辑弹窗
+- **真实后端**：页面数据全部来自 `server.py` 的 `/api/admin/*` 接口，读写落库到 SQLite（`data/zhang_backend.db`），刷新页面、重启服务数据都还在
+- **管理员登录**：打开 admin.html 先出登录卡片，账号 `admin`、密码 `admin123`（SHA-256 存库，登录后发 8 小时有效的 token，未带 token 调接口一律返回 401）；顶栏显示“SQLite 实时数据”与当前管理员名，右侧「退出」可注销
 
 ### 7. 交互与动画（对应实验要求）
 
@@ -150,7 +154,28 @@ qqmail/
 
 项目报告见 `docs/24001010227-张景皓.docx` 与 `docs/24001010227-张景皓.pdf`。
 
-> 路径 C 说明：接口层以 `js/zhang_api.js` 模拟后端，返回结构与真实 RESTful 接口一致，后续接入真实后端只需替换该文件的实现。
+> 路径 C 说明：前台接口层以 `js/zhang_api.js` 模拟后端，返回结构与真实 RESTful 接口一致，后续接入真实后端只需替换该文件的实现。
+
+### 后台真实接口（Python + SQLite）
+
+后台管理页不使用 localStorage 模拟数据，而是调用 `server.py` 提供的真实 HTTP 接口（统一返回 `{code,msg,data}`，鉴权头 `X-Admin-Token`）：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/admin/ping` | 服务自检，免鉴权 |
+| POST | `/api/admin/login` | 管理员登录，返回 token（8 小时有效） |
+| POST | `/api/admin/logout` | 注销 token |
+| GET | `/api/admin/me` | 当前管理员信息 |
+| GET | `/api/admin/stats` | 仪表盘：邮件总数、联系人、用户、未读/已读、各文件夹数量、近 14 天趋势 |
+| GET | `/api/admin/mails` | 邮件列表，支持 `kw` 关键词、`page`、`size`、`folder` |
+| POST / PUT / DELETE | `/api/admin/mails`、`/api/admin/mails/{id}` | 邮件增、改、删 |
+| GET / POST | `/api/admin/contacts` | 联系人列表 / 新增 |
+| PUT / DELETE | `/api/admin/contacts/{id}` | 联系人修改 / 删除 |
+| GET | `/api/admin/users` | 注册用户列表 |
+| PUT / DELETE | `/api/admin/users/{id}` | 用户修改 / 删除（至少保留 1 个） |
+| GET | `/api/admin/db-info` | 数据库文件、大小、SQLite 版本与各表行数 |
+
+SQLite 表：`admin_users`（管理员）、`admin_tokens`（登录令牌）、`users`、`mails`、`mail_attachments`、`contacts`；首次启动自动建表，并从 `data/zhang_mails.json`、`data/zhang_contacts.json` 导入 31 封邮件、8 位联系人作为种子数据。数据库文件为 `data/zhang_backend.db`，用 DB Browser for SQLite 或 `sqlite3` 均可直接打开查看。
 
 ## 六、运行截图
 
@@ -174,4 +199,4 @@ qqmail/
 
 - 项目为课程练习作品，界面参考 QQ 邮箱，未使用其任何图片、字体或代码资源。
 - 侧边栏“文件云盘 / 日历 / 记事本 / 每日悦读 / VIP 会员”为界面对应入口，点击会给出演示提示；邮件核心功能均已实现并可操作。
-- 所有数据保存在浏览器 localStorage，点击“个人中心 → 安全设置 → 恢复演示数据”可恢复初始状态。
+- 前台 7 个页面的数据保存在浏览器 localStorage，点击“个人中心 → 安全设置 → 恢复演示数据”可恢复初始状态；后台管理页的数据保存在 `data/zhang_backend.db`（SQLite），删除该文件后重启服务会重新建库并导入种子数据。

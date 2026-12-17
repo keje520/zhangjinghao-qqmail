@@ -152,7 +152,7 @@
         ctx.fillStyle = '#8b97a8';
         ctx.textAlign = 'center';
         ctx.font = '10.5px "Microsoft YaHei", Arial';
-        ctx.fillText(days[idx].date, pt.x, pad.top + h + 16);
+        ctx.fillText(days[idx].date.slice(5), pt.x, pad.top + h + 16);
       }
     });
   }
@@ -477,7 +477,7 @@
   /* ---------------- 删除 ---------------- */
   function zhang_remove(id) {
     var tip = { mail: '确定删除这封邮件吗？', contact: '确定删除该联系人吗？', user: '确定删除该用户吗？' };
-    ui.confirm(tip[zhang_state.tab]).then(function (ok) {
+    ui.confirm({ title: '删除确认', text: tip[zhang_state.tab], okText: '确定删除', danger: true }).then(function (ok) {
       if (!ok) return;
       var promise = zhang_state.tab === 'mail' ? api.deleteMails([id]) :
         zhang_state.tab === 'contact' ? api.deleteContact(id) : api.adminDeleteUser(id);
@@ -562,6 +562,19 @@
       ui.toast('数据已刷新');
     });
 
+    var logoutBtn = qs('#zhangAdminLogout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        ui.confirm({ title: '退出后台', text: '退出后需要重新输入管理员账号密码才能进入后台管理。', okText: '退出登录' }).then(function (ok) {
+          if (!ok) return;
+          var run = typeof api.adminLogout === 'function' ? api.adminLogout() : Promise.resolve();
+          run.then(function () {
+            window.location.reload();
+          });
+        });
+      });
+    }
+
     var resizeTimer = null;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
@@ -578,8 +591,19 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', async function () {
     zhang_renderThead();
+    if (typeof window.zhang_admin_gate === 'function') {
+      var ok = await window.zhang_admin_gate();
+      if (!ok) return;
+      var admin = null;
+      try {
+        admin = JSON.parse(localStorage.getItem('zhang_admin_profile') || 'null');
+      } catch (e) {}
+      if (admin && qs('#zhangAdminUser')) {
+        qs('#zhangAdminUser').textContent = admin.name + ' · ' + admin.account;
+      }
+    }
     zhang_bind();
     zhang_loadStats();
     zhang_loadTable();

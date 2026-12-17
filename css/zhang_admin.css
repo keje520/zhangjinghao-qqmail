@@ -18,6 +18,14 @@
 
 .zhang-topbar--admin {
   justify-content: space-between;
+  align-items: flex-start;
+  height: auto;
+  min-height: 78px;
+  padding: 14px 0 12px;
+}
+
+.zhang-admin__top-actions {
+  align-self: center;
 }
 
 .zhang-admin__heading h1 {
@@ -43,7 +51,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 2px 2px 24px;
+  padding: 12px 4px 24px;
 }
 
 .zhang-admin::-webkit-scrollbar {
@@ -509,4 +517,137 @@
   .zhang-admin__charts {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------------- 真实后端：数据来源标识 / 管理员 / 登录遮罩 ---------------- */
+.zhang-admin__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #eaf7f0;
+  color: #17935f;
+  font-size: 11.5px;
+  border: 1px solid #cdeedd;
+}
+
+.zhang-admin__badge .zhang-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.zhang-admin__who {
+  align-self: center;
+  font-size: 12.5px;
+  color: var(--zhang-muted);
+  margin-right: 2px;
+}
+
+body.is-admin-locked {
+  overflow: hidden;
+}
+
+.zhang-admin-login {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef4ff 0%, #e6f0ff 45%, #f2f7ff 100%);
+}
+
+.zhang-admin-login__card {
+  width: 380px;
+  padding: 30px 30px 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(24, 60, 120, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zhang-admin-login__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--zhang-blue-soft);
+  color: var(--zhang-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zhang-admin-login__logo .zhang-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.zhang-admin-login__card h2 {
+  margin: 2px 0 0;
+  font-size: 19px;
+  color: var(--zhang-ink);
+}
+
+.zhang-admin-login__sub {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--zhang-muted);
+}
+
+.zhang-admin-login__field {
+  display: block;
+  font-size: 12.5px;
+  color: #5b6678;
+}
+
+.zhang-admin-login__field span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.zhang-admin-login__field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dfe7f3;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--zhang-ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.zhang-admin-login__field input:focus {
+  border-color: var(--zhang-blue);
+  box-shadow: 0 0 0 3px rgba(26, 115, 255, 0.1);
+}
+
+.zhang-admin-login__tip {
+  margin: 0;
+  font-size: 12px;
+  color: #c2740a;
+  background: #fff7e8;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+
+.zhang-admin-login__card .zhang-btn {
+  height: 42px;
+  margin-top: 2px;
+}
+
+.zhang-admin-login__back {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--zhang-muted);
+  text-decoration: none;
+}
+
+.zhang-admin-login__back:hover {
+  color: var(--zhang-blue);
 }

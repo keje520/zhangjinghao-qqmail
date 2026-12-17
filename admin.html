@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
   <script src="js/zhang_api.js"></script>
   <script src="js/zhang_common.js"></script>
-  <script>zhang_guard();</script>
+  <script src="js/zhang_admin_api.js"></script>
 </head>
 <body class="zhang-app-page" data-page="admin">
   <div class="zhang-app">
@@ -21,13 +21,20 @@
         <div class="zhang-admin__heading">
           <h1>后台管理</h1>
           <span class="zhang-admin__sub">邮件 / 联系人 / 用户 三实体维护与数据看板</span>
+          <span class="zhang-admin__badge" id="zhangAdminSource">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-cloud"></use></svg>SQLite 实时数据
+          </span>
         </div>
         <div class="zhang-admin__top-actions">
+          <span class="zhang-admin__who" id="zhangAdminUser"></span>
           <a class="zhang-mini-btn" href="mail.html">
             <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-arrow-left"></use></svg>返回邮箱
           </a>
           <button type="button" class="zhang-mini-btn" id="zhangAdminRefresh">
             <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-refresh"></use></svg>刷新数据
+          </button>
+          <button type="button" class="zhang-mini-btn" id="zhangAdminLogout">
+            <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-lock"></use></svg>退出
           </button>
         </div>
       </header>
