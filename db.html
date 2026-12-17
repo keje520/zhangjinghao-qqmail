@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据表 - QQ邮箱</title>
+  <meta name="description" content="仿 QQ 邮箱项目数据表浏览（张景皓 24001010227）：直接读取 Python + SQLite 后端的 zhang_backend.db">
+  <link rel="stylesheet" href="css/zhangjinghao.css">
+  <link rel="stylesheet" href="css/zhang_admin.css">
+  <link rel="stylesheet" href="css/zhang_db.css">
+  <link rel="icon" type="image/svg+xml" href="images/zhang_favicon.svg">
+  <script src="js/zhang_admin_api.js"></script>
+</head>
+<body class="zhang-app-page zhang-db-page" data-page="db">
+  <header class="zhang-db__topbar">
+    <div class="zhang-db__brand">
+      <span class="zhang-db__logo">
+        <svg class="zhang-icon zhang-icon--fill"><use href="images/zhang_icons.svg#i-database"></use></svg>
+      </span>
+      <div>
+        <h1>数据表</h1>
+        <p id="zhangDbMeta">正在连接后端…</p>
+      </div>
+    </div>
+    <div class="zhang-db__actions">
+      <span class="zhang-db__readonly">
+        <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-lock"></use></svg>只读浏览
+      </span>
+      <span class="zhang-db__who" id="zhangDbWho"></span>
+      <a class="zhang-mini-btn" href="admin.html">
+        <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-layout"></use></svg>后台管理
+      </a>
+      <a class="zhang-mini-btn" href="mail.html">
+        <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-arrow-left"></use></svg>返回邮箱
+      </a>
+      <button type="button" class="zhang-mini-btn" id="zhangDbReload">
+        <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-refresh"></use></svg>刷新
+      </button>
+    </div>
+  </header>
+
+  <div class="zhang-db">
+    <aside class="zhang-db__side">
+      <p class="zhang-db__side-title">表结构（6 张）</p>
+      <nav class="zhang-db__tables" id="zhangDbTables"></nav>
+      <p class="zhang-db__side-foot">数据来自 <code>zhang_backend.db</code>，与后台管理页共用同一套接口和登录态。</p>
+    </aside>
+
+    <main class="zhang-db__main">
+      <div class="zhang-db__toolbar">
+        <div class="zhang-db__heading">
+          <h2 id="zhangDbName">请选择左侧数据表</h2>
+          <span id="zhangDbDesc"></span>
+        </div>
+        <label class="zhang-db__search">
+          <svg class="zhang-icon"><use href="images/zhang_icons.svg#i-search"></use></svg>
+          <input type="search" id="zhangDbSearch" placeholder="在当前表中搜索（回车）" autocomplete="off">
+        </label>
+        <select class="zhang-db__size" id="zhangDbSize" aria-label="每页条数">
+          <option value="10">10 条/页</option>
+          <option value="20" selected>20 条/页</option>
+          <option value="50">50 条/页</option>
+        </select>
+      </div>
+
+      <div class="zhang-db__grid-wrap">
+        <table class="zhang-db__grid">
+          <thead id="zhangDbThead"></thead>
+          <tbody id="zhangDbTbody"></tbody>
+        </table>
+        <p class="zhang-db__empty" id="zhangDbEmpty" hidden>这张表里还没有数据</p>
+      </div>
+
+      <footer class="zhang-db__pager">
+        <span id="zhangDbCount">共 0 行</span>
+        <div class="zhang-db__pager-btns">
+          <button type="button" class="zhang-mini-btn" id="zhangDbPrev">上一页</button>
+          <span id="zhangDbPage">第 1 / 1 页</span>
+          <button type="button" class="zhang-mini-btn" id="zhangDbNext">下一页</button>
+        </div>
+        <span class="zhang-db__hint">点击任意一行查看完整字段</span>
+      </footer>
+    </main>
+  </div>
+
+  <aside class="zhang-db__drawer" id="zhangDbDrawer" hidden>
+    <header>
+      <div>
+        <h3 id="zhangDbDrawerTitle">行数据</h3>
+        <p id="zhangDbDrawerSub"></p>
+      </div>
+      <button type="button" class="zhang-db__drawer-close" id="zhangDbDrawerClose" aria-label="关闭">×</button>
+    </header>
+    <div class="zhang-db__fields" id="zhangDbFields"></div>
+  </aside>
+  <div class="zhang-db__mask" id="zhangDbMask" hidden></div>
+
+  <script src="js/zhang_db.js"></script>
+</body>
+</html>

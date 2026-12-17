@@ -169,6 +169,16 @@
       return zhang_request('/stats');
     },
 
+    // 数据表浏览（只读）：表清单 + 单表分页数据，供 db.html 使用
+    adminTables: function () {
+      return zhang_request('/tables');
+    },
+
+    adminTable: function (options) {
+      options = options || {};
+      return zhang_request('/table' + zhang_qs({ name: options.name, kw: options.kw, page: options.page, size: options.size }));
+    },
+
     adminListMails: function (options) {
       options = options || {};
       return zhang_request('/mails' + zhang_qs({ kw: options.kw, page: options.page, size: options.size, folder: options.folder }));

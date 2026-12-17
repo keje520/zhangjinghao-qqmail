@@ -115,6 +115,17 @@ CREATE INDEX IF NOT EXISTS idx_mails_folder ON mails(folder, date);
 CREATE INDEX IF NOT EXISTS idx_contacts_user ON contacts(user_id);
 """
 
+# 数据表浏览（只读）：只允许查这几张业务表，防止任意 SQL
+ZHANG_TABLE_DEFS = [
+    ("mails", "邮件表", "全部邮件的收发记录，含主题、正文摘要、已读与星标"),
+    ("contacts", "联系人表", "通讯录好友，按分组维护"),
+    ("users", "用户表", "前台注册用户"),
+    ("admin_users", "管理员表", "后台管理员账号，密码存 SHA-256"),
+    ("admin_tokens", "登录令牌表", "管理员登录后签发的临时 token，8 小时过期"),
+    ("mail_attachments", "附件表", "邮件附件清单，通过 mail_id 关联邮件表"),
+]
+ZHANG_TABLE_NAMES = tuple(t[0] for t in ZHANG_TABLE_DEFS)
+
 
 def zhang_seed(conn):
     """首次启动把 data/*.json 导入数据库，并创建管理员账号。"""
@@ -276,6 +287,16 @@ class ZhangHandler(SimpleHTTPRequestHandler):
             if not self.zhang_need_admin():
                 return
             return self.zhang_db_info()
+
+        if path == "/api/admin/tables":
+            if not self.zhang_need_admin():
+                return
+            return self.zhang_tables()
+
+        if path == "/api/admin/table":
+            if not self.zhang_need_admin():
+                return
+            return self.zhang_table(query)
 
         if path == "/api/admin/mails":
             if not self.zhang_need_admin():
@@ -472,6 +493,77 @@ class ZhangHandler(SimpleHTTPRequestHandler):
             for t in ("admin_users", "admin_tokens", "users", "mails", "mail_attachments", "contacts"):
                 info["tables"][t] = conn.execute("SELECT COUNT(*) AS c FROM %s" % t).fetchone()["c"]
             return self.zhang_json(info)
+        finally:
+            conn.close()
+
+    def zhang_tables(self):
+        """返回数据库概览：库文件、大小、每张表的行数与列数（只读）"""
+        conn = zhang_conn()
+        try:
+            tables = []
+            for name, label, desc in ZHANG_TABLE_DEFS:
+                cols = conn.execute("PRAGMA table_info(%s)" % name).fetchall()
+                tables.append({
+                    "name": name, "label": label, "desc": desc, "cols": len(cols),
+                    "rows": conn.execute("SELECT COUNT(*) AS c FROM %s" % name).fetchone()["c"],
+                })
+            return self.zhang_json({
+                "db": os.path.relpath(DB_PATH, BASE_DIR).replace("\\", "/"),
+                "size_kb": round(os.path.getsize(DB_PATH) / 1024, 1) if os.path.exists(DB_PATH) else 0,
+                "sqlite": sqlite3.sqlite_version,
+                "engine": "SQLite",
+                "tables": tables,
+            })
+        finally:
+            conn.close()
+
+    def zhang_table(self, query):
+        """按表名分页读取数据（表名走白名单，只读，支持关键字过滤）"""
+        name = (query.get("name") or [""])[0].strip()
+        if name not in ZHANG_TABLE_NAMES:
+            return self.zhang_json(None, 400, "表名不在白名单内", 400)
+        kw = (query.get("kw") or [""])[0].strip()
+        try:
+            page = max(1, int((query.get("page") or ["1"])[0] or 1))
+            size = max(1, min(100, int((query.get("size") or ["20"])[0] or 20)))
+        except ValueError:
+            return self.zhang_json(None, 400, "分页参数不合法", 400)
+
+        conn = zhang_conn()
+        try:
+            cols = conn.execute("PRAGMA table_info(%s)" % name).fetchall()
+            columns = [{"name": c["name"], "type": c["type"] or "TEXT", "pk": bool(c["pk"])} for c in cols]
+
+            where, args = [], []
+            if kw:
+                text_cols = [c["name"] for c in cols if (c["type"] or "").upper() not in ("INTEGER", "REAL")]
+                if text_cols:
+                    where.append("(" + " OR ".join("%s LIKE ?" % c for c in text_cols) + ")")
+                    args += ["%" + kw + "%"] * len(text_cols)
+            sql_where = (" WHERE " + " AND ".join(where)) if where else ""
+
+            total = conn.execute("SELECT COUNT(*) AS c FROM %s%s" % (name, sql_where), args).fetchone()["c"]
+            pages = max(1, (total + size - 1) // size)
+            page = min(page, pages)
+
+            names = [c["name"] for c in cols]
+            if name == "mails":
+                order = "date DESC, id DESC"
+            elif "id" in names:
+                order = "id"
+            else:
+                order = "rowid"
+
+            rows = conn.execute("SELECT * FROM %s%s ORDER BY %s LIMIT ? OFFSET ?" % (name, sql_where, order),
+                                args + [size, (page - 1) * size]).fetchall()
+
+            labels = {}
+            for n, label, _ in ZHANG_TABLE_DEFS:
+                labels[n] = label
+            return self.zhang_json({
+                "name": name, "label": labels.get(name, name), "columns": columns,
+                "rows": [dict(r) for r in rows], "total": total, "page": page, "pages": pages, "size": size,
+            })
         finally:
             conn.close()
 
